@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}تعديل ملف متهم - نظام البحث الجنائي{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">تعديل ملف المتهم: {{ suspect.name }}</h4>
+                <div>
+                    <a href="{{ url_for('suspects.details', id=suspect.id) }}" class="btn btn-secondary">
+                        <i class="bi bi-eye"></i> عرض
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.name.label(class="form-label") }}
+                            {{ form.name(class="form-control", value=suspect.name) }}
+                            {% if form.name.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.name.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.alias.label(class="form-label") }}
+                            {{ form.alias(class="form-control", value=suspect.alias) }}
+                            {% if form.alias.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.alias.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.date_of_birth.label(class="form-label") }}
+                            {{ form.date_of_birth(class="form-control", value=suspect.date_of_birth.strftime('%Y-%m-%d') if suspect.date_of_birth else '') }}
+                            {% if form.date_of_birth.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.date_of_birth.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.place_of_birth.label(class="form-label") }}
+                            {{ form.place_of_birth(class="form-control", value=suspect.place_of_birth) }}
+                            {% if form.place_of_birth.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.place_of_birth.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.nationality.label(class="form-label") }}
+                            {{ form.nationality(class="form-control", value=suspect.nationality) }}
+                            {% if form.nationality.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.nationality.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.id_number.label(class="form-label") }}
+                            {{ form.id_number(class="form-control", value=suspect.id_number) }}
+                            {% if form.id_number.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.id_number.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        {{ form.address.label(class="form-label") }}
+                        {{ form.address(class="form-control", rows="2", value=suspect.address) }}
+                        {% if form.address.errors %}
+                            <div class="text-danger">
+                                {% for error in form.address.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.phone.label(class="form-label") }}
+                            {{ form.phone(class="form-control", value=suspect.phone) }}
+                            {% if form.phone.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.phone.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.email.label(class="form-label") }}
+                            {{ form.email(class="form-control", value=suspect.email) }}
+                            {% if form.email.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.email.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        {{ form.status.label(class="form-label") }}
+                        {{ form.status(class="form-select", value=suspect.status) }}
+                        {% if form.status.errors %}
+                            <div class="text-danger">
+                                {% for

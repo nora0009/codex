@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}تفاصيل التقرير - نظام البحث الجنائي{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">تفاصيل التقرير: {{ report.title }}</h4>
+                <div>
+                    <a href="{{ url_for('reports.edit', id=report.id) }}" class="btn btn-warning">
+                        <i class="bi bi-pencil"></i> تعديل
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p><strong>عنوان التقرير:</strong> {{ report.title }}</p>
+                        <p><strong>النوع:</strong> {{ report.report_type }}</p>
+                        <p><strong>القضية:</strong> {{ report.case.case_number }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>المؤلف:</strong> {{ report.author.full_name }}</p>
+                        <p><strong>تاريخ الإنشاء:</strong> {{ report.date_created.strftime('%Y-%m-%d %H:%M') }}</p>
+                        <p><strong>آخر تعديل:</strong> {{ report.last_updated.strftime('%Y-%m-%d %H:%M') }}</p>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <h5>محتوى التقرير</h5>
+                    <div class="border p-3 bg-light">
+                        {{ report.content | safe }}
+                    </div>
+                </div>
+                
+                {% if report.attachments %}
+                <div class="mb-3">
+                    <h5>المرفقات</h5>
+                    {% for attachment in report.attachments %}
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <a href="{{ url_for('static', filename=attachment.path) }}" class="btn btn-sm btn-primary">
+                            <i class="bi bi-file-earmark"></i> {{ attachment.filename }}
+                        </a>
+                        <small>{{ upload_date }}</small>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">الإجراءات السريعة</h5>
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('reports.edit', id=report.id) }}" class="btn btn-primary mb-2">
+                    <i class="bi bi-pencil"></i> تعديل التقرير
+                </a>
+                <a href="{{ url_for('reports.print', id=report.id) }}" class="btn btn-primary">
+                    <i class="bi bi-printer"></i> طباعة التقرير
+                </a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">القضية</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>رقم القضية:</strong> {{ report.case.case_number }}</p>
+                <p><strong>عنوان القضية:</strong> {{ report.case.title }}</p>
+                <p><strong>الحالة:</strong> 
+                    <span class="badge bg-{{ 'success' if report.case.status == 'closed' else 'primary' }}">
+                        {{ report.case.status }}
+                    </span>
+                </p>
+                <a href="{{ url_for('cases.details', id=report.case.id) }}" class="btn btn-sm btn-info">
+                    عرض تفاصيل القضية
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,146 @@
+/* جداول مخصصة */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    border-bottom: 2px solid #dee2e6;
+    font-weight: 500;
+    color: #495057;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0,0,0,.05);
+}
+
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* صفوف الجدول */
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(0,0,0,.02);
+}
+
+.table-bordered {
+    border: 1px solid #dee2e6;
+}
+
+.table-bordered th, .table-bordered td {
+    border: 1px solid #dee2e6;
+}
+
+/* التفاصيل في الجداول */
+.table-details {
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+/* الحالة في الجداول */
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.status-badge.open {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.status-badge.in-progress {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-badge.closed {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-badge.cold {
+    background-color: #e2e3e5;
+    color: #383d41;
+}
+
+.status-badge.archived {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* الأولوية في الجداول */
+.priority-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.priority-badge.low {
+    background-color: #e2e3e5;
+    color: #383d41;
+}
+
+.priority-badge.medium {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.priority-badge.high {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.priority-badge.urgent {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* الصور في الجداول */
+.table-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* الروابط في الجداول */
+.table-link {
+    color: #0d6efd;
+    text-decoration: none;
+}
+
+.table-link:hover {
+    color: #0b5ed7;
+    text-decoration: underline;
+}
+
+/* الإجراءات في الجداول */
+.table-actions {
+    white-space: nowrap;
+}
+
+.table-actions .btn {
+    margin-right: 4px;
+}
+
+/* الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .table-responsive {
+        font-size: 0.9rem;
+    }
+    
+    .table th, .table td {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .status-badge, .priority-badge {
+        font-size: 0.7rem;
+        padding: 2px 6px;
+    }
+}

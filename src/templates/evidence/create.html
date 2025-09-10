@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}تسجيل دليل جديد - نظام البحث الجنائي{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">تسجيل دليل جديد</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.evidence_number.label(class="form-label") }}
+                            {{ form.evidence_number(class="form-control") }}
+                            {% if form.evidence_number.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.evidence_number.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.type.label(class="form-label") }}
+                            {{ form.type(class="form-select") }}
+                            {% if form.type.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.type.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        {{ form.description.label(class="form-label") }}
+                        {{ form.description(class="form-control", rows="3") }}
+                        {% if form.description.errors %}
+                            <div class="text-danger">
+                                {% for error in form.description.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.location_found.label(class="form-label") }}
+                            {{ form.location_found(class="form-control") }}
+                            {% if form.location_found.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.location_found.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.case_id.label(class="form-label") }}
+                            {{ form.case_id(class="form-select") }}
+                            {% if form.case_id.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.case_id.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.suspect_id.label(class="form-label") }}
+                            {{ form.suspect_id(class="form-select") }}
+                            {% if form.suspect_id.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.suspect_id.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.date_found.label(class="form-label") }}
+                            {{ form.date_found(class="form-control") }}
+                            {% if form.date_found.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.date_found.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        {{ form.chain_of_custody.label(class="form-label") }}
+                        {{ form.chain_of_custody(class="form-control", rows="3") }}
+                        {% if form.chain_of_custody.errors %}
+                            <div class="text-danger">
+                                {% for error in form.chain_of_custody.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.storage_location.label(class="form-label") }}
+                        {{ form.storage_location(class="form-control") }}
+                        {% if form.storage_location.errors %}
+                            <div class="text-danger">
+                                {% for error in form.storage_location.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.notes.label(class="form-label") }}
+                        {{ form.notes(class="form-control", rows="3") }}
+                        {% if form.notes.errors %}
+                            <div class="text-danger">
+                                {% for error in form.notes.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.photo.label(class="form-label") }}
+                        {{ form.photo(class="form-control") }}
+                        {% if form.photo.errors %}
+                            <div class="text-danger">
+                                {% for error in form.photo.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="d-grid gap-2">
+                        {{ form.submit(class="btn btn-primary") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">معلومات إضافية</h5>
+            </div>
+            <div class="card-body">
+                <p>قم بتعبئة جميع الحقول الإلزامية ببيانات صحيحة ودقيقة لضمان تسجيل الدليل بشكل صحيح.</p>
+                <p>يمكنك رفع صورة للدليل باستخدام زر "رفع صورة".</p>
+                <p>سلسلة التسليم مهمة لضمان سلامة الدليل.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}لوحة التحكم{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Dashboard Title -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">لوحة التحكم</h1>
+        <div>
+            <span class="badge bg-primary">نظام البحث الشرطي</span>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-1">إجمالي القضايا</h6>
+                            <h3 class="mb-0">{{ total_cases }}</h3>
+                        </div>
+                        <div class="bg-primary bg-opacity-10 p-3 rounded">
+                            <i class="bi bi-file-earmark-text text-primary fs-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-1">قضايا مفتوحة</h6>
+                            <h3 class="mb-0">{{ open_cases }}</h3>
+                        </div>
+                        <div class="bg-warning bg-opacity-10 p-3 rounded">
+                            <i class="bi bi-hourglass-split text-warning fs-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-1">قضايا مغلقة</h6>
+                            <h3 class="mb-0">{{ closed_cases }}</h3>
+                        </div>
+                        <div class="bg-success bg-opacity-10 p-3 rounded">
+                            <i class="bi bi-check-circle text-success fs-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-1">إجمالي المتهمين</h6>
+                            <h3 class="mb-0">{{ total_suspects }}</h3>
+                        </div>
+                        <div class="bg-info bg-opacity-10 p-3 rounded">
+                            <i class="bi bi-person-badge text-info fs-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-1">إجمالي الأدلة</h6>
+                            <h3 class="mb-0">{{ total_evidence }}</h3>
+                        </div>
+                        <div class="bg-secondary bg-opacity-10 p-3 rounded">
+                            <i class="bi bi-shield-lock text-secondary fs-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-1">إجمالي التقارير</h6>
+                            <h3 class="mb-0">{{ total_reports }}</h3>
+                        </div>
+                        <div class="bg-dark bg-opacity-10 p-3 rounded">
+                            <i class="bi bi-file-earmark-bar-graph text-dark fs-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Latest Cases Section -->
+    <div class="card mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">آخر 5 قضايا</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>رقم القضية</th>
+                            <th>عنوان القضية</th>
+                            <th>الحالة</th>
+                            <th>التاريخ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for case in latest_cases %}
+                        <tr>
+                            <td>{{ case.case_number }}</td>
+                            <td>{{ case.title }}</td>
+                            <td>
+                                {% if case.status == 'open' %}
+                                    <span class="badge bg-warning">مفتوحة</span>
+                                {% elif case.status == 'closed' %}
+                                    <span class="badge bg-success">مغلقة</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">أخرى</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ case.date_opened }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wanted Suspects Section -->
+    <div class="card">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">المطلوبين للقبض</h5>
+        </div>
+        <div class="card-body">
+            <div class="row g-4">
+                {% for suspect in wanted_suspects %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-danger h-100">
+                        <div class="card-body">
+                            <h6 class="card-title">{{ suspect.name }}</h6>
+                            <p class="card-text">
+                                <span class="badge bg-danger">مطلوب</span>
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">آخر تحديث: {{ suspect.last_updated }}</small>
+                                <a href="#" class="btn btn-sm btn-outline-danger">عرض التفاصيل</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

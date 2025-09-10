@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+
+{% block title %}تفاصيل القضية - نظام البحث الجنائي{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">تفاصيل القضية: {{ case.case_number }}</h4>
+                <div>
+                    <a href="{{ url_for('cases.edit', id=case.id) }}" class="btn btn-warning">
+                        <i class="bi bi-pencil"></i> تعديل
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <h5>{{ case.title }}</h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>الحالة:</strong> 
+                            <span class="badge bg-{{ 'success' if case.status == 'closed' else 'primary' }}">
+                                {{ case.status }}
+                            </span>
+                        </p>
+                        <p><strong>الأولوية:</strong> 
+                            <span class="badge bg-{{ 'danger' if case.priority == 'urgent' else 'warning' if case.priority == 'high' else 'info' }}">
+                                {{ case.priority }}
+                            </span>
+                        </p>
+                        <p><strong>الموقع:</strong> {{ case.location }}</p>
+                        <p><strong>الولاية القضائية:</strong> {{ case.jurisdiction }}</p>
+                        <p><strong>القسم:</strong> {{ case.department }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>تاريخ الإنشاء:</strong> {{ case.date_opened.strftime('%Y-%m-%d %H:%M') }}</p>
+                        {% if case.date_closed %}
+                        <p><strong>تاريخ الإغلاق:</strong> {{ case.date_closed.strftime('%Y-%m-%d %H:%M') }}</p>
+                        {% endif %}
+                        <p><strong>المحقق:</strong> {{ case.investigator.full_name }}</p>
+                    </div>
+                </div>
+                <hr>
+                <div>
+                    <h5>الوصف</h5>
+                    <p>{{ case.description }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">الإجراءات السريعة</h5>
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('suspects.create', case_id=case.id) }}" class="btn btn-primary mb-2">
+                    <i class="bi bi-person-plus"></i> إضافة متهم
+                </a>
+                <a href="{{ url_for('evidence.create', case_id=case.id) }}" class="btn btn-primary mb-2">
+                    <i class="bi bi-file-earmark"></i> إضافة دليل
+                </a>
+                <a href="{{ url_for('reports.create', case_id=case.id) }}" class="btn btn-primary">
+                    <i class="bi bi-file-text"></i> إنشاء تقرير
+                </a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">الإحصائيات</h5>
+            </div>
+            <div class="card-body">
+                <p>عدد المتهمين: {{ case.suspects.count() }}</p>
+                <p>عدد الأدلة: {{ case.evidence.count() }}</p>
+                <p>عدد التقارير: {{ case.reports.count() }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">المتهمون</h5>
+            </div>
+            <div class="card-body">
+                {% if case.suspects.count() > 0 %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for suspect in case.suspects %}
+                            <tr>
+                                <td>{{ suspect.name }}</td>
+                                <td>
+                                    <span class="badge bg-{{ 'danger' if suspect.status == 'in_custody' else 'warning' if suspect.status == 'suspect' else 'info' }}">
+                                        {{ suspect.status }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('suspects.details', id=suspect.id) }}" class="btn btn-sm btn-info">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{{ url_for('suspects.edit', id=suspect.id) }}" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-center text-muted">لا توجد متهمين مسجلين في هذه القضية</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-warning text-white">
+                <h5 class="mb-0">الأدلة</h5>
+            </div>
+            <div class="card-body">
+                {% if case.evidence.count() > 0 %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>رقم الدليل</th>
+                                <th>النوع</th>
+                                <th>تاريخ العثور</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for evidence in case.evidence %}
+                            <tr>
+                                <td>{{ evidence.evidence_number }}</td>
+                                <td>{{ evidence.type }}</td>
+                                <td>{{ evidence.date_found.strftime('%Y-%m-%d') }}</td>
+                                <td>
+                                    <a href="{{ url_for('evidence.details', id=evidence.id) }}" class="btn btn-sm btn-info">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{{ url_for('evidence.edit', id=evidence.id) }}" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-center text-muted">لا توجد أدلة مسجلة في هذه القضية</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">التقارير</h5>
+            </div>
+            <div class="card-body">
+                {% if case.reports.count() > 0 %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>عنوان التقرير</th>
+                                <th>النوع</th>
+                                <th>تاريخ الإنشاء</th>
+                                <th>المؤلف</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for report in case.reports %}
+                            <tr>
+                                <td>{{ report.title }}</td>
+                                <td>{{ report.report_type }}</td>
+                                <td>{{ report.date_created.strftime('%Y-%m-%d') }}</td>
+                                <td>{{ report.author.full_name }}</td>
+                                <td>
+                                    <a href="{{ url_for('reports.details', id=report.id) }}" class="btn btn-sm btn-info">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{{ url_for('reports.edit', id=report.id) }}" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-center text-muted">لا توجد تقارير مسجلة في هذه القضية</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

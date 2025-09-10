@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}إنشاء تقرير جديد - نظام البحث الجنائي{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">إنشاء تقرير جديد</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.case_id.label(class="form-label") }}
+                            {{ form.case_id(class="form-select") }}
+                            {% if form.case_id.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.case_id.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.report_type.label(class="form-label") }}
+                            {{ form.report_type(class="form-select") }}
+                            {% if form.report_type.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.report_type.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        {{ form.title.label(class="form-label") }}
+                        {{ form.title(class="form-control") }}
+                        {% if form.title.errors %}
+                            <div class="text-danger">
+                                {% for error in form.title.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.content.label(class="form-label") }}
+                        {{ form.content(class="form-control", rows="10") }}
+                        {% if form.content.errors %}
+                            <div class="text-danger">
+                                {% for error in form.content.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.attachments.label(class="form-label") }}
+                        {{ form.attachments(class="form-control") }}
+                        {% if form.attachments.errors %}
+                            <div class="text-danger">
+                                {% for error in form.attachments.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="d-grid gap-2">
+                        {{ form.submit(class="btn btn-primary") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">معلومات إضافية</h5>
+            </div>
+            <div class="card-body">
+                <p>قم بتعبئة جميع الحقول الإلزامية ببيانات صحيحة ودقيقة لضمان إنشاء التقرير بشكل صحيح.</p>
+                <p>يمكنك رفق ملفات إضافية مع التقرير إذا لزم الأمر.</p>
+                <p>يتم حفظ التقرير تلقائياً عند النقر على "حفظ التقرير".</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
